@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const nodemailer = require('nodemailer');
+const { loadProjectsStore } = require('./services/projectStore');
 require('dotenv').config();
 
 // Attempt to load database configuration safely
@@ -16,19 +17,63 @@ try {
 const app = express();
 const port = process.env.PORT || 3000;
 
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
 // Set EJS as Templating View Engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Security Headers Middleware
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+
 // Middleware
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+const allowedOrigin = process.env.CORS_ORIGIN || false;
+app.use(cors(allowedOrigin ? { origin: allowedOrigin } : { origin: false }));
+app.use(express.json({ limit: '50kb' }));
+app.use(express.urlencoded({ extended: true, limit: '50kb' }));
 
 // Serve Static Assets (public, IMG, and dist)
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/IMG', express.static(path.join(__dirname, 'IMG')));
 app.use('/dist', express.static(path.join(__dirname, 'dist')));
+
+// Security Helpers
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const contactRateLimitMap = new Map();
+function isContactRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 60 * 1000;
+  const maxRequests = 5;
+  const entry = contactRateLimitMap.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    contactRateLimitMap.set(ip, { count: 1, resetAt: now + windowMs });
+    return false;
+  }
+
+  entry.count += 1;
+  if (contactRateLimitMap.size > 500) {
+    for (const [key, val] of contactRateLimitMap.entries()) {
+      if (now > val.resetAt) contactRateLimitMap.delete(key);
+    }
+  }
+  return entry.count > maxRequests;
+}
 
 // Email Transporter Helper (Nodemailer)
 function getEmailTransporter() {
@@ -125,18 +170,62 @@ const portfolioData = {
   ],
 
   skills: [
+    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
     { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', category: 'Language' },
-    { name: 'SQL / PL-SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', glow: 'neon-glow-cyan', category: 'Database' },
-    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', glow: 'neon-glow-green', category: 'Backend' },
-    { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', customClass: 'filter dark:invert', category: 'Backend' },
-    { name: 'EJS Templates', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ejs/ejs-original.svg', customClass: 'text-red-500', category: 'Template Engine' },
-    { name: 'HTML5 & CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', category: 'Frontend' },
-    { name: 'SQLite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg', category: 'Database' },
-    { name: 'Azure Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', glow: 'neon-glow-cyan', category: 'Cloud' },
-    { name: 'Git & GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', category: 'Dev Tools' },
+    { name: 'SQL / PL-SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
+    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', glow: 'neon-glow-green', category: 'Backend & APIs' },
+    { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', customClass: 'filter dark:invert', category: 'Backend & APIs' },
+    { name: 'REST APIs', iconClass: 'fas fa-network-wired text-cyan-400', glow: 'neon-glow-cyan', category: 'Backend & APIs' },
+    { name: 'React.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', glow: 'neon-glow-cyan', category: 'Frontend' },
+    { name: 'EJS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ejs/ejs-original.svg', customClass: 'text-red-500', category: 'Frontend' },
+    { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', category: 'Frontend' },
+    { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', glow: 'neon-glow-cyan', category: 'Frontend' },
+    { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', glow: 'neon-glow-purple', category: 'Database & Cache' },
+    { name: 'SQLite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg', category: 'Database & Cache' },
+    { name: 'Azure Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', glow: 'neon-glow-cyan', category: 'Core Concepts' },
+    { name: 'DSA & OOPs', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-plain.svg', glow: 'neon-glow-green', category: 'Core Concepts' },
+    { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', category: 'Dev Tools' },
+    { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', customClass: 'filter dark:invert', category: 'Dev Tools' },
     { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', category: 'Dev Tools' },
-    { name: 'DSA & OOPs', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-plain.svg', glow: 'neon-glow-green', category: 'Core Concept' }
+    { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', glow: 'neon-glow-cyan', category: 'Dev Tools' }
+  ],
+
+  skillCategories: [
+    {
+      label: 'Languages',
+      accent: 'cyan',
+      items: ['JavaScript', 'C++', 'SQL', 'PL/SQL']
+    },
+    {
+      label: 'Backend & APIs',
+      accent: 'green',
+      items: ['Node.js', 'Express.js', 'REST APIs', 'API Integration']
+    },
+    {
+      label: 'Databases & Caching',
+      accent: 'purple',
+      items: ['SQLite', 'SQL', 'Redis']
+    },
+    {
+      label: 'Frontend',
+      accent: 'cyan',
+      items: ['React.js', 'EJS', 'HTML5', 'CSS3']
+    },
+    {
+      label: 'Core Concepts',
+      accent: 'green',
+      items: ['Data Structures & Algorithms', 'OOPs', 'Cloud Fundamentals (Azure)']
+    },
+    {
+      label: 'Developer Tools',
+      accent: 'cyan',
+      items: ['Git', 'GitHub', 'VS Code', 'Docker']
+    },
+    {
+      label: 'Soft Skills',
+      accent: 'purple',
+      items: ['Problem Solving', 'Adaptability', 'Time Management']
+    }
   ],
 
   projects: [
@@ -193,24 +282,64 @@ const portfolioData = {
 
 // Main EJS Route
 app.get('/', (req, res) => {
+  const projectStore = loadProjectsStore(portfolioData.projects);
   res.render('index', {
     title: `${portfolioData.profile.name.toUpperCase()} | FULL_STACK_CYBER_PORTFOLIO`,
     profile: portfolioData.profile,
     achievements: portfolioData.achievements,
     certifications: portfolioData.certifications,
     skills: portfolioData.skills,
-    projects: portfolioData.projects
+    skillCategories: portfolioData.skillCategories,
+    projects: projectStore.allProjects,
+    featuredProjects: projectStore.featuredProjects,
+    liveProjects: projectStore.liveProjects,
+    projectMeta: projectStore.meta
+  });
+});
+
+// Read-Only Public Projects API (Sanitized)
+app.get('/api/projects', (req, res) => {
+  const projectStore = loadProjectsStore(portfolioData.projects);
+  res.setHeader('Cache-Control', 'public, max-age=60');
+  res.json({
+    success: true,
+    meta: projectStore.meta,
+    featured: projectStore.featuredProjects,
+    live: projectStore.liveProjects,
+    projects: projectStore.allProjects
   });
 });
 
 // API Route for Contact Form with Direct Email Notification & Database Logging
 app.post('/api/contact', async (req, res) => {
   try {
-    const { name, email, message } = req.body;
+    if (isContactRateLimited(req.ip)) {
+      return res.status(429).json({ success: false, error: 'Too many requests. Please wait a minute before trying again.' });
+    }
 
-    if (!name || !email || !message) {
+    const rawName = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+    const rawEmail = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+    const rawMessage = typeof req.body.message === 'string' ? req.body.message.trim() : '';
+
+    if (!rawName || !rawEmail || !rawMessage) {
       return res.status(400).json({ success: false, error: 'All fields are mandatory for transmission.' });
     }
+
+    if (rawName.length > 120 || rawEmail.length > 160 || rawMessage.length > 4000) {
+      return res.status(400).json({ success: false, error: 'Input exceeds allowed character limit.' });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(rawEmail)) {
+      return res.status(400).json({ success: false, error: 'Please provide a valid email address.' });
+    }
+
+    const name = rawName;
+    const email = rawEmail;
+    const message = rawMessage;
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
 
     const submissionTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
@@ -257,8 +386,8 @@ app.post('/api/contact', async (req, res) => {
 
             <!-- SENDER DETAILS CARD -->
             <div style="background-color: #0b0f19; padding: 16px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 18px;">
-              <p style="margin: 6px 0; font-size: 14px;"><strong>👤 Sender Name:</strong> <span style="color: #ffffff; font-weight: bold;">${name}</span></p>
-              <p style="margin: 6px 0; font-size: 14px;"><strong>📧 Email Address:</strong> <a href="mailto:${email}" style="color: #06b6d4; text-decoration: none; font-weight: bold;">${email}</a></p>
+              <p style="margin: 6px 0; font-size: 14px;"><strong>👤 Sender Name:</strong> <span style="color: #ffffff; font-weight: bold;">${safeName}</span></p>
+              <p style="margin: 6px 0; font-size: 14px;"><strong>📧 Email Address:</strong> <a href="mailto:${safeEmail}" style="color: #06b6d4; text-decoration: none; font-weight: bold;">${safeEmail}</a></p>
               <p style="margin: 6px 0; font-size: 13px; color: #9ca3af;"><strong>🕒 Timestamp:</strong> ${submissionTime}</p>
             </div>
 
@@ -267,13 +396,13 @@ app.post('/api/contact', async (req, res) => {
               <h4 style="margin: 0 0 10px 0; color: #06b6d4; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">
                 💬 Message / Reason for Contact:
               </h4>
-              <p style="white-space: pre-wrap; color: #e5e7eb; font-size: 14px; line-height: 1.6; margin: 0;">${message}</p>
+              <p style="white-space: pre-wrap; color: #e5e7eb; font-size: 14px; line-height: 1.6; margin: 0;">${safeMessage}</p>
             </div>
 
             <!-- ACTION BUTTON -->
             <div style="text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid #164e63;">
-              <a href="mailto:${email}?subject=Re: Your inquiry on Arun Kahar's Portfolio" style="background: linear-gradient(135deg, #06b6d4, #22c55e); color: #030712; padding: 12px 28px; text-decoration: none; font-weight: 900; border-radius: 6px; display: inline-block; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">
-                Reply Directly to ${name}
+              <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Re: Your inquiry on Arun Kahar's Portfolio")}" style="background: linear-gradient(135deg, #06b6d4, #22c55e); color: #030712; padding: 12px 28px; text-decoration: none; font-weight: 900; border-radius: 6px; display: inline-block; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">
+                Reply Directly to ${safeName}
               </a>
             </div>
 
@@ -307,25 +436,33 @@ app.post('/api/contact', async (req, res) => {
 
 // Health check endpoint
 app.get('/api/status', (req, res) => {
+  const projectStore = loadProjectsStore(portfolioData.projects);
   res.json({
     status: 'online',
     system: 'SYSTEMS_OPERATIONAL',
     engine: 'Node.js Express + EJS',
     portfolioOwner: portfolioData.profile.name,
     emailConfigured: Boolean(process.env.EMAIL_USER && process.env.EMAIL_PASS),
+    projectsCount: projectStore.allProjects.length,
+    liveProjectsCount: projectStore.liveProjects.length,
     uptime: `${Math.floor(process.uptime())}s`
   });
 });
 
 // 404 Handler
 app.use((req, res) => {
+  const projectStore = loadProjectsStore(portfolioData.projects);
   res.status(404).render('index', {
     title: '404 - TERMINAL_NOT_FOUND',
     profile: portfolioData.profile,
     achievements: portfolioData.achievements,
     certifications: portfolioData.certifications,
     skills: portfolioData.skills,
-    projects: portfolioData.projects
+    skillCategories: portfolioData.skillCategories,
+    projects: projectStore.allProjects,
+    featuredProjects: projectStore.featuredProjects,
+    liveProjects: projectStore.liveProjects,
+    projectMeta: projectStore.meta
   });
 });
 

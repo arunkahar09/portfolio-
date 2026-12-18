@@ -8,8 +8,8 @@
 
   <!-- DYNAMIC CLIENT DATA FOR MODALS / VISUALIZERS -->
   <script>
-    window.PROJECTS_DATA = <%- JSON.stringify(projects || []) %>;
-    window.TYPING_WORDS = <%- JSON.stringify(profile.titles || ['FULL_STACK_ENGINEER', 'C++ DEVELOPMENT', 'DSA OPTIMIZATION', 'NODE & EXPRESS ARCHITECT']) %>;
+    window.PROJECTS_DATA = <%- JSON.stringify(projects || []).replace(/</g, '\\u003c') %>;
+    window.TYPING_WORDS = <%- JSON.stringify(profile.titles || ['FULL_STACK_ENGINEER', 'C++ DEVELOPMENT', 'DSA OPTIMIZATION', 'NODE & EXPRESS ARCHITECT']).replace(/</g, '\\u003c') %>;
   </script>
 
   <!-- JAVASCRIPT LOGIC -->

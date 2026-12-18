@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileMenu();
   initTypingSequence();
   initParticleNetwork();
+  initProjectsShowcase();
   initContactForm();
   initScrollSpy();
 });
@@ -236,8 +237,120 @@ function initParticleNetwork() {
 }
 
 /* ==========================================================================
-   5. INTERACTIVE PROJECT MODAL
+   5. INTERACTIVE PROJECT SHOWCASE & MODAL
    ========================================================================== */
+function sanitizeSafeUrl(url, allowRelativeImg = false) {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (allowRelativeImg && trimmed.startsWith('/IMG/') && !trimmed.includes('..')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function initProjectsShowcase() {
+  const cards = Array.from(document.querySelectorAll('.project-card'));
+  if (cards.length === 0) return;
+
+  const tabButtons = Array.from(document.querySelectorAll('.project-tab-btn'));
+  const stackButtons = Array.from(document.querySelectorAll('.project-stack-btn'));
+  const searchInput = document.getElementById('project-search-input');
+  const countLabel = document.getElementById('project-visible-count');
+  const emptyState = document.getElementById('projects-empty-state');
+
+  let activeTab = 'featured';
+  let activeStack = 'All';
+  let searchQuery = '';
+
+  function updateTabStyles() {
+    tabButtons.forEach(btn => {
+      const isSelected = btn.getAttribute('data-project-tab') === activeTab;
+      if (isSelected) {
+        btn.className = 'project-tab-btn px-3.5 py-2 rounded text-xs font-black uppercase tracking-wider border transition-all cursor-pointer bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.2)]';
+      } else {
+        btn.className = 'project-tab-btn px-3.5 py-2 rounded text-xs font-black uppercase tracking-wider border transition-all cursor-pointer bg-gray-100 dark:bg-cyber-bg/70 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-cyan-950 hover:border-cyan-500/60';
+      }
+    });
+  }
+
+  function updateStackStyles() {
+    stackButtons.forEach(btn => {
+      const isSelected = btn.getAttribute('data-project-stack') === activeStack;
+      if (isSelected) {
+        btn.className = 'project-stack-btn px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer bg-cyan-500 text-gray-950 border-cyan-500';
+      } else {
+        btn.className = 'project-stack-btn px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer bg-gray-50 dark:bg-cyber-bg/60 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-cyan-950 hover:border-cyan-500/60';
+      }
+    });
+  }
+
+  function applyFilters() {
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const isFeatured = card.getAttribute('data-featured') === 'true';
+      const status = card.getAttribute('data-status') || '';
+      const stack = card.getAttribute('data-stack') || '';
+      const searchBlob = card.getAttribute('data-search') || '';
+
+      const matchesTab =
+        activeTab === 'all' ||
+        (activeTab === 'featured' && isFeatured) ||
+        (activeTab === 'live' && status === 'live');
+
+      const matchesStack = activeStack === 'All' || stack === activeStack;
+      const matchesSearch = !searchQuery || searchBlob.includes(searchQuery);
+
+      if (matchesTab && matchesStack && matchesSearch) {
+        card.classList.remove('hidden');
+        visibleCount += 1;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `SHOWING ${visibleCount} ${visibleCount === 1 ? 'PROJECT' : 'PROJECTS'}`;
+    }
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.getAttribute('data-project-tab') || 'featured';
+      updateTabStyles();
+      applyFilters();
+    });
+  });
+
+  stackButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeStack = btn.getAttribute('data-project-stack') || 'All';
+      updateStackStyles();
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = String(e.target.value || '').trim().toLowerCase();
+      applyFilters();
+    });
+  }
+
+  applyFilters();
+}
+
 window.openProjectModal = function(projectId) {
   const projects = window.PROJECTS_DATA || [];
   const project = projects.find(p => p.id === projectId);
@@ -246,31 +359,75 @@ window.openProjectModal = function(projectId) {
 
   const modal = document.getElementById('project-modal');
   const img = document.getElementById('modal-project-img');
+  const statusBadge = document.getElementById('modal-project-status');
   const cat = document.getElementById('modal-project-category');
   const title = document.getElementById('modal-project-title');
+  const meta = document.getElementById('modal-project-meta');
   const desc = document.getElementById('modal-project-desc');
+  const highlightsWrap = document.getElementById('modal-project-highlights-wrap');
+  const highlightsList = document.getElementById('modal-project-highlights');
   const techContainer = document.getElementById('modal-project-tech');
-  const githubLink = document.getElementById('modal-project-github');
+  const liveLink = document.getElementById('modal-project-live');
 
-  if (img) img.src = project.image || '';
-  if (cat) cat.innerText = project.category || '// APPLICATION';
-  if (title) title.innerText = project.title || 'PROJECT_NODE';
-  if (desc) desc.innerText = project.description || '';
+  if (img) img.src = sanitizeSafeUrl(project.image, true) || '/IMG/bg1.jpg';
+  if (cat) cat.textContent = project.category || '// APPLICATION';
+  if (title) title.textContent = project.title || 'PROJECT_NODE';
+  if (desc) desc.textContent = project.description || '';
+
+  if (statusBadge) {
+    if (project.deploymentStatus === 'live' && project.live) {
+      statusBadge.textContent = 'LIVE ON VERCEL';
+      statusBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-wider bg-cyber-bg/90 border border-green-500/60 text-green-400';
+    } else if (project.deploymentStatus === 'preview') {
+      statusBadge.textContent = 'PREVIEW DEPLOYMENT';
+      statusBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-wider bg-cyber-bg/90 border border-amber-500/60 text-amber-400';
+    } else {
+      statusBadge.textContent = 'ARCHIVE / LOCAL';
+      statusBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[10px] font-black uppercase tracking-wider bg-cyber-bg/90 border border-gray-600 text-gray-300';
+    }
+  }
+
+  if (meta) {
+    const parts = [];
+    if (project.framework) parts.push(`STACK: ${project.framework}`);
+    meta.textContent = parts.join('  •  ');
+  }
+
+  if (highlightsWrap && highlightsList) {
+    highlightsList.innerHTML = '';
+    if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+      project.highlights.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        highlightsList.appendChild(li);
+      });
+      highlightsWrap.classList.remove('hidden');
+    } else {
+      highlightsWrap.classList.add('hidden');
+    }
+  }
 
   if (techContainer) {
     techContainer.innerHTML = '';
     if (project.tech && Array.isArray(project.tech)) {
       project.tech.forEach(t => {
         const span = document.createElement('span');
-        span.className = "px-3 py-1 text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded";
-        span.innerText = t;
+        span.className = 'px-3 py-1 text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded';
+        span.textContent = t;
         techContainer.appendChild(span);
       });
     }
   }
 
-  if (githubLink) {
-    githubLink.href = project.github || '#';
+  const safeLive = sanitizeSafeUrl(project.live);
+  if (liveLink) {
+    if (project.deploymentStatus === 'live' && safeLive) {
+      liveLink.href = safeLive;
+      liveLink.classList.remove('hidden');
+    } else {
+      liveLink.href = '#';
+      liveLink.classList.add('hidden');
+    }
   }
 
   if (modal) {
