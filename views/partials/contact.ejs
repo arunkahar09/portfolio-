@@ -1,104 +1,77 @@
-  <!-- CONTACT / COMMS CHANNELS -->
-  <section class="py-24 relative" id="contact">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <div class="tech-border bg-white dark:bg-cyber-card border border-gray-200 dark:border-cyan-900/40 p-8 md:p-12 shadow-2xl relative">
-        
-        <!-- SECTION TITLE -->
-        <div class="flex items-center space-x-3 mb-10">
-          <div class="w-3 h-6 bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]"></div>
-          <h2 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white uppercase tracking-wider">
-            05 // TRANSMIT_SIGNAL & CONTACT_INFO
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-16 sm:py-20 bg-slate-100/50 dark:bg-slate-900/30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-8">
+
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">
+            Contact
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Open to fresher roles — message me
           </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Targeting 2027 Full-Stack Developer, AI Engineer, and Software Developer roles. Reach out directly or send a message below.
+          </p>
         </div>
 
-        <!-- DIRECT CONTACT CARDS GRID -->
-        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
-          
-          <!-- EMAIL CARD -->
-          <a href="mailto:<%= profile.email %>" class="p-4 rounded bg-gray-50 dark:bg-cyber-bg/80 border border-gray-200 dark:border-cyan-950 hover:border-cyan-500/80 transition-all duration-300 group flex items-start space-x-3">
-            <div class="w-10 h-10 rounded bg-cyan-500/10 text-cyan-500 flex items-center justify-center flex-shrink-0 text-lg group-hover:scale-110 transition-transform">
-              <i class="fas fa-envelope"></i>
-            </div>
-            <div class="overflow-hidden">
-              <span class="text-[10px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 block">Direct Signal</span>
-              <span class="text-xs font-bold text-gray-900 dark:text-cyan-300 truncate block group-hover:text-cyan-400 transition-colors"><%= profile.email %></span>
+        <!-- DIRECT LINKS -->
+        <div class="grid sm:grid-cols-3 gap-3">
+          <a href="mailto:<%= profile.email %>" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-sky-500 transition-colors flex items-center gap-3">
+            <i class="fas fa-envelope text-sky-600 dark:text-sky-400"></i>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Email</div>
+              <div class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate"><%= profile.email %></div>
             </div>
           </a>
 
-          <!-- PHONE CARD -->
-          <a href="tel:<%= profile.phone %>" class="p-4 rounded bg-gray-50 dark:bg-cyber-bg/80 border border-gray-200 dark:border-cyan-950 hover:border-green-500/80 transition-all duration-300 group flex items-start space-x-3">
-            <div class="w-10 h-10 rounded bg-green-500/10 text-green-500 flex items-center justify-center flex-shrink-0 text-lg group-hover:scale-110 transition-transform">
-              <i class="fas fa-phone"></i>
-            </div>
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 block">Voice Channel</span>
-              <span class="text-xs font-bold text-gray-900 dark:text-green-300 block group-hover:text-green-400 transition-colors"><%= profile.phone %></span>
+          <a href="<%= profile.github %>" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-sky-500 transition-colors flex items-center gap-3">
+            <i class="fab fa-github text-slate-800 dark:text-slate-200"></i>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">GitHub</div>
+              <div class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">arunkahar09</div>
             </div>
           </a>
 
-          <!-- LOCATION CARD -->
-          <div class="p-4 rounded bg-gray-50 dark:bg-cyber-bg/80 border border-gray-200 dark:border-cyan-950 sm:col-span-2 md:col-span-1 flex items-start space-x-3">
-            <div class="w-10 h-10 rounded bg-purple-500/10 text-purple-500 flex items-center justify-center flex-shrink-0 text-lg">
-              <i class="fas fa-location-dot"></i>
+          <a href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-sky-500 transition-colors flex items-center gap-3">
+            <i class="fab fa-linkedin text-sky-600 dark:text-sky-400"></i>
+            <div class="min-w-0">
+              <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">LinkedIn</div>
+              <div class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">arunkahar09-bhopal</div>
             </div>
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 block">Current Node</span>
-              <span class="text-xs font-bold text-gray-900 dark:text-purple-300 block"><%= profile.location %></span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- FORM HEADER -->
-        <div class="border-t border-gray-200 dark:border-cyan-950/60 pt-8 mb-6">
-          <h3 class="text-sm font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">// SEND DIRECT MESSAGE PAYLOAD</h3>
-          <p class="text-xs text-gray-600 dark:text-gray-400">Transmit your inquiry, collaboration proposition, or project scope directly to the server matrix.</p>
+          </a>
         </div>
 
         <!-- CONTACT FORM -->
-        <form id="contact-form" class="space-y-6">
-          <div class="grid md:grid-cols-2 gap-6">
+        <form id="contact-form" class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label for="name" class="block text-xs font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
-                SENDER_NAME
+              <label for="name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Name
               </label>
-              <input type="text" id="name" name="name" required placeholder="e.g. Recruit Manager / Tech Lead" class="w-full bg-gray-50 dark:bg-cyber-bg/70 border border-gray-300 dark:border-cyan-950 text-gray-900 dark:text-white px-4 py-3 rounded focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm font-mono placeholder:text-gray-400 dark:placeholder:text-gray-600">
+              <input type="text" id="name" name="name" required placeholder="Your name or company" class="w-full px-3.5 py-2.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none">
             </div>
             <div>
-              <label for="email" class="block text-xs font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
-                RETURN_SIGNAL_EMAIL
+              <label for="email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Email
               </label>
-              <input type="email" id="email" name="email" required placeholder="name@company.com" class="w-full bg-gray-50 dark:bg-cyber-bg/70 border border-gray-300 dark:border-cyan-950 text-gray-900 dark:text-white px-4 py-3 rounded focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm font-mono placeholder:text-gray-400 dark:placeholder:text-gray-600">
+              <input type="email" id="email" name="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none">
             </div>
-          </div>
-          <div>
-            <label for="message" class="block text-xs font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-2">
-              ENCRYPTED_MESSAGE_PAYLOAD
-            </label>
-            <textarea id="message" name="message" rows="5" required placeholder="Enter role requirements, project brief, or message details..." class="w-full bg-gray-50 dark:bg-cyber-bg/70 border border-gray-300 dark:border-cyan-950 text-gray-900 dark:text-white px-4 py-3 rounded focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors text-sm font-mono placeholder:text-gray-400 dark:placeholder:text-gray-600"></textarea>
           </div>
 
-          <button type="submit" id="submit-btn" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-green-500 hover:from-cyan-400 hover:to-green-400 text-gray-950 font-black uppercase tracking-widest text-sm rounded shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2">
-            <span id="btn-text">BROADCAST_PAYLOAD.SH</span>
-            <i id="btn-icon" class="fas fa-paper-plane"></i>
+          <div>
+            <label for="message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Message
+            </label>
+            <textarea id="message" name="message" rows="4" required placeholder="Share role details, interview schedule, or feedback..." class="w-full px-3.5 py-2.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:border-sky-500 focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+            <span id="btn-text">Send Message</span>
+            <i id="btn-icon" class="fas fa-paper-plane text-xs"></i>
           </button>
         </form>
 
-        <!-- SOCIAL ICONS MATRIX -->
-        <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10 mt-12 pt-8 border-t border-gray-200 dark:border-cyan-950/60">
-          <a href="<%= profile.github %>" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-cyan-400 text-sm font-bold uppercase transition-colors">
-            <i class="fab fa-github text-xl neon-glow-cyan"></i>
-            <span>github/arunkahar09</span>
-          </a>
-          <a href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-cyan-400 text-sm font-bold uppercase transition-colors">
-            <i class="fab fa-linkedin text-xl neon-glow-cyan"></i>
-            <span>linkedin/in/arunkahar09</span>
-          </a>
-          <a href="mailto:<%= profile.email %>" aria-label="Email" class="flex items-center space-x-2 text-gray-600 dark:text-gray-400 hover:text-cyan-400 text-sm font-bold uppercase transition-colors">
-            <i class="fas fa-envelope text-xl neon-glow-cyan"></i>
-            <span><%= profile.email %></span>
-          </a>
-        </div>
       </div>
     </div>
   </section>

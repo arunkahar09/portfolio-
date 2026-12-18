@@ -3,49 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title || "ARUN KAHAR | CYBER_PORTFOLIO" %></title>
-  <meta name="description" content="Futuristic Full-Stack Portfolio of Arun Kahar - C++ Engineering, Node.js, Express, EJS & Systems Architecture">
-  
-  <!-- Favicon -->
+  <title><%= title || "Arun Kahar — Full-Stack Developer" %></title>
+  <meta name="description" content="Arun Kahar — Full-Stack Developer who ships live products with AI. Built VideoDropper (React, Node.js, Express, Docker, yt-dlp, PostgreSQL). Open to 2027 fresher roles.">
+  <meta name="author" content="Arun Kahar">
+  <meta name="robots" content="index, follow">
+  <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+    <link rel="canonical" href="<%= canonicalUrl %>">
+  <% } %>
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= title || 'Arun Kahar — Full-Stack Developer' %>">
+  <meta property="og:description" content="Full-Stack Developer shipping live products with React, Node.js, Express, PostgreSQL, and Docker. Explore the VideoDropper engineering case study.">
+  <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+    <meta property="og:url" content="<%= canonicalUrl %>">
+  <% } %>
+  <meta property="og:image" content="/IMG/ME.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= title || 'Arun Kahar — Full-Stack Developer' %>">
+  <meta name="twitter:description" content="Full-Stack Developer shipping live products with React, Node.js, Express, PostgreSQL, and Docker.">
+
   <link rel="icon" type="image/png" href="/IMG/LOGO.png">
 
-  <!-- Tailwind CSS Core CDN -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Custom Cyber CSS -->
   <link rel="stylesheet" href="/css/style.css">
 
   <script>
-    // Tailwind Configuration for Futuristic / Cyber Theme
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            cyber: {
-              bg: '#030712',
-              card: '#0b0f19',
-              cardHover: '#111827',
-              neonGreen: '#22c55e',
-              neonCyan: '#06b6d4',
-              neonPurple: '#a855f7',
-              border: '#164e63'
-            }
-          },
           fontFamily: {
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace']
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
-    }
+    };
+    (function() {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
   </script>
 </head>
-<body class="bg-gray-50 dark:bg-cyber-bg text-gray-900 dark:text-gray-100 transition-colors duration-300 font-mono relative overflow-x-hidden min-h-screen">
-  
-  <!-- BACKGROUND GRID SYSTEM -->
-  <div class="fixed inset-0 z-[-10] cyber-grid pointer-events-none"></div>
-
-  <!-- INTERACTIVE PARTICLE CANVAS BACKGROUND -->
-  <canvas id="particleCanvas" class="fixed inset-0 z-[-5] pointer-events-none"></canvas>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">

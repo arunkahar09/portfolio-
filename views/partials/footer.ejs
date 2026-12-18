@@ -1,18 +1,19 @@
-  <!-- MATRIX FOOTER -->
-  <footer class="bg-gray-100 dark:bg-gray-950 border-t border-gray-200 dark:border-cyan-950/40 text-gray-600 dark:text-cyan-600/80 py-12 text-center text-xs tracking-widest uppercase relative z-10">
-    <div class="max-w-7xl mx-auto px-6 space-y-4">
-      <p>// ARCHITECTURE POWERED BY NODE.JS + EXPRESS + EJS &bull; DESIGNED BY <%= profile.name ? profile.name.toUpperCase() : 'ARUN KAHAR' %> &copy; <span id="year-label"><%= new Date().getFullYear() %></span></p>
-      <p class="text-[10px] dark:text-cyan-900">ALL TERMINAL LOGS SECURED &bull; STATUS: STABLE &bull; CYBER_PORTFOLIO v2.0</p>
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>&copy; <span id="year-label"><%= new Date().getFullYear() %></span> <%= profile.name %>. Built with Node.js, Express &amp; EJS.</p>
+      <div class="flex items-center gap-4">
+        <a href="<%= profile.github %>" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+        <a href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
+        <a href="<%= profile.resumeLink %>" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">Resume</a>
+      </div>
     </div>
   </footer>
 
-  <!-- DYNAMIC CLIENT DATA FOR MODALS / VISUALIZERS -->
+  <!-- SAFE CLIENT DATA FOR PROJECT DETAILS MODAL -->
   <script>
     window.PROJECTS_DATA = <%- JSON.stringify(projects || []).replace(/</g, '\\u003c') %>;
-    window.TYPING_WORDS = <%- JSON.stringify(profile.titles || ['FULL_STACK_ENGINEER', 'C++ DEVELOPMENT', 'DSA OPTIMIZATION', 'NODE & EXPRESS ARCHITECT']).replace(/</g, '\\u003c') %>;
   </script>
-
-  <!-- JAVASCRIPT LOGIC -->
   <script src="/js/main.js"></script>
 </body>
 </html>

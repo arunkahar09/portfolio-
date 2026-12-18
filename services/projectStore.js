@@ -29,6 +29,7 @@ function sanitizeProject(raw, override = {}, index = 0) {
   const merged = { ...raw, ...override };
   const liveUrl = isSafeHttpUrl(merged.live) ? merged.live.trim() : '';
   const previewUrl = isSafeHttpUrl(merged.previewUrl) ? merged.previewUrl.trim() : '';
+  const githubUrl = isSafeHttpUrl(merged.github) ? merged.github.trim() : '';
 
   const status =
     merged.deploymentStatus === 'live' && liveUrl
@@ -51,6 +52,8 @@ function sanitizeProject(raw, override = {}, index = 0) {
     tech: Array.isArray(merged.tech)
       ? merged.tech.map(t => String(t)).slice(0, 12)
       : [],
+    github: githubUrl,
+    githubRepo: merged.githubRepo ? String(merged.githubRepo) : '',
     live: liveUrl,
     previewUrl,
     deploymentStatus: status,

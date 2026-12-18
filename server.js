@@ -89,207 +89,172 @@ function getEmailTransporter() {
   });
 }
 
-// Portfolio Data Store (Updated from Resume Details)
+// Portfolio Data Store
 const portfolioData = {
   profile: {
     name: 'Arun Kahar',
-    terminalId: 'ARUN_DEV_2026',
-    status: 'AVAILABLE_FOR_HIRE',
+    roleHeadline: 'Full-Stack Developer who ships live products with AI',
+    targetRoles: 'Open to 2027 Full-Stack, AI Engineer & Software Developer roles',
+    location: 'Bhopal, India',
     phone: '+91-8827259227',
     email: 'arunkahar09@gmail.com',
-    location: 'Bhopal, India',
     github: 'https://github.com/arunkahar09',
-    linkedin: 'https://linkedin.com/in/arunkahar09',
-    tagline: 'FULL_STACK_DEVELOPER // C++ & DSA SPECIALIST',
-    titles: [
-      'FULL_STACK_DEVELOPER',
-      'C++ & DSA SPECIALIST',
-      'NODE.JS / EXPRESS / EJS',
-      'AZURE CLOUD CERTIFIED'
-    ],
-    bio: 'Software engineer and web developer with expertise in C++, Data Structures & Algorithms (500+ problems solved), and Full-Stack development using Node.js, Express.js, EJS, and modern SQL databases.',
+    linkedin: 'https://www.linkedin.com/in/arunkahar09-bhopal',
     avatar: '/IMG/ME.jpg',
-    resumeLink: '/IMG/ME.jpg',
-    aboutParagraphs: [
-      'I am an energetic Software Engineer & Full-Stack Developer with deep technical strengths in <strong class="text-cyan-400 font-bold">Data Structures, Algorithms (DSA) in C++</strong>, and resilient backend systems architecture.',
-      'I have solved <strong class="text-green-400 font-bold">500+ coding problems</strong> across LeetCode & CodeChef, secured <strong class="text-cyan-400 font-bold">AIR 2034 in TCS CodeVita Season 13</strong>, and achieved a <strong class="text-purple-400 font-bold">CodeChef Global Rank of 237</strong> (Starters 220, Max Rating: 1477).',
-      'On the web engineering frontier, I architect clean full-stack web applications using <strong>Node.js, Express.js, EJS, SQLite, and MySQL</strong> with modular, responsive, and performance-optimized UI layouts.'
-    ],
-    socialLinks: [
-      { name: 'GitHub', url: 'https://github.com/arunkahar09', icon: 'fab fa-github', handle: 'github.com/arunkahar09' },
-      { name: 'LinkedIn', url: 'https://linkedin.com/in/arunkahar09', icon: 'fab fa-linkedin', handle: 'linkedin.com/in/arunkahar09' },
-      { name: 'Email', url: 'mailto:arunkahar09@gmail.com', icon: 'fas fa-envelope', handle: 'arunkahar09@gmail.com' },
-      { name: 'Phone', url: 'tel:+918827259227', icon: 'fas fa-phone', handle: '+91-8827259227' }
+    resumeLink: '/IMG/Resume (1) clg.pdf',
+    summary: 'I build full-stack web apps end to end—from React interfaces and Node.js/Express APIs to PostgreSQL schemas and Docker deployments on Vercel and Render.',
+    heroProject: {
+      name: 'VideoDropper',
+      badge: 'Flagship Live Product',
+      tagline: 'Paste a public Instagram Reel, Facebook video, TikTok, X, or Snapchat Spotlight link and download video or audio in multiple quality tiers.',
+      liveUrl: 'https://videodropper-ak.vercel.app',
+      githubUrl: 'https://github.com/arunkahar09/Media_Fetch',
+      stack: ['React + Vite (Vercel)', 'Node.js + Express (Render)', 'Docker', 'yt-dlp + ffmpeg', 'Deno', 'Prisma / PostgreSQL']
+    }
+  },
+
+  caseStudy: {
+    id: 'videodropper',
+    eyebrow: 'Featured Case Study',
+    title: 'VideoDropper — Multi-Platform Media Downloader',
+    subtitle: 'Full-stack React + Express media extraction pipeline deployed across Vercel and Render (Docker).',
+    liveUrl: 'https://videodropper-ak.vercel.app',
+    githubUrl: 'https://github.com/arunkahar09/Media_Fetch',
+    blocks: [
+      {
+        step: '01',
+        heading: 'Problem',
+        summary: 'Downloading public videos from Instagram Reels, Facebook, TikTok, X, or Snapchat Spotlight usually pushes users through ad-heavy wrapper sites, broken links, or single low-quality streams with no audio separation.'
+      },
+      {
+        step: '02',
+        heading: 'What I Built & How',
+        summary: 'Architected a split frontend/backend product to keep heavy media tooling isolated from static UI hosting:',
+        points: [
+          'Split deployment: React + Vite frontend hosted on Vercel calling a Node.js + Express API on Render.',
+          'Custom Docker image bundling yt-dlp, ffmpeg, and a Deno JS runtime for reliable extraction and stream merging.',
+          'Modular per-platform providers so URL parsing and extraction logic stay isolated per platform.',
+          'Real-dimension quality tiers (actual video resolutions and audio formats) + profile Load More pagination to fetch creator posts incrementally.',
+          'Prisma + PostgreSQL persistence, sanitized public error responses, and technical SEO (meta tags, sitemap.xml, robots.txt).'
+        ]
+      },
+      {
+        step: '03',
+        heading: 'What Broke & How I Fixed It',
+        summary: 'Production behavior surfaced real infrastructure and platform constraints that required explicit engineering fixes:',
+        points: [
+          'Missing binary/JS runtime parity in cloud builds → Built a reproducible Docker image with yt-dlp, ffmpeg, and Deno pinned together.',
+          'Oversized profile payloads & noisy upstream tracebacks → Added Load More cursor pagination and mapped raw extractor errors to clean public error messages.',
+          'Known limit (honest engineering trade-off): YouTube aggressively bot-blocks shared cloud server IPs. Rather than masking failures, the fix path is authenticated session cookies, an isolated egress proxy, or client-assisted handoff.'
+        ]
+      },
+      {
+        step: '04',
+        heading: 'Result',
+        summary: 'A live, maintainable production web app supporting 5 social platforms with selectable quality tiers, progressive profile browsing, clean failure handling, and full search-engine indexing readiness.'
+      }
     ]
   },
-  
-  achievements: [
+
+  experience: {
+    eyebrow: 'Experience',
+    roleTitle: 'AI-Assisted Full-Stack Product Builder — Independent Projects',
+    scopeBadge: 'Independent Projects · Self-Directed',
+    summary: 'Building and shipping live full-stack web applications independently by treating AI coding agents as fast implementation partners under strict engineering review.',
+    pillars: [
+      {
+        title: 'Directing AI Agents',
+        description: 'Scoped tasks with explicit architectural boundaries—splitting React + Vite (Vercel) from Dockerized Node.js + Express (Render), defining per-platform provider interfaces, and specifying PostgreSQL/Prisma schemas.'
+      },
+      {
+        title: 'Reviewing & Testing Output',
+        description: 'Audited AI-generated code line by line for security, edge cases, and runtime parity—bundling yt-dlp, ffmpeg, and Deno in Docker, adding Load More pagination, and verifying endpoints with live probes.'
+      },
+      {
+        title: 'Shipping Live Products',
+        description: 'Took VideoDropper and web apps from local builds to live production URLs with clean public error handling, SEO (meta, sitemap, robots.txt), and honest documentation of cloud IP limits.'
+      }
+    ],
+    highlights: [
+      'Shipped VideoDropper across Vercel + Render (Docker) with multi-platform media extraction, real-dimension quality tiers, and profile Load More pagination.',
+      'Enforced production quality gates on AI-assisted code: input validation, HTML escaping, IP rate limiting, and sanitized error responses so internal stack traces never leak.',
+      'Delivered finished live deployments (VideoDropper, MCQ Web, Career Collection, and this Express/EJS portfolio) with working source repositories.'
+    ],
+    preparatoryTopics: [
+      'Problem Solving',
+      'Programming Foundations',
+      'Cloud Fundamentals',
+      'Database Concepts',
+      'Testing Concepts',
+      'DevOps Concepts',
+      'AI Concepts',
+      'Communication Skills'
+    ]
+  },
+
+  skillGroups: [
     {
-      id: 'codevita',
-      badge: 'AIR 2034',
-      title: 'TCS CodeVita Season 13',
-      highlight: 'All India Rank 2034',
-      description: 'Secured AIR 2034 among tens of thousands of national engineering participants in the prestigious coding competition.',
-      icon: 'fas fa-trophy',
-      accentColor: 'cyan',
-      glow: 'neon-glow-cyan'
+      title: 'Frontend',
+      subtitle: 'Building responsive, accessible interfaces',
+      items: ['React', 'Vite', 'JavaScript (ES6+)', 'EJS', 'HTML5', 'CSS3', 'Tailwind CSS']
     },
     {
-      id: 'codechef-contest',
-      badge: 'GLOBAL RANK 237',
-      title: 'CodeChef Starters 220',
-      highlight: 'Global Rank 237 / Rated Contest',
-      description: 'Achieved top 250 global rank in rated competitive algorithmic programming contest.',
-      icon: 'fas fa-medal',
-      accentColor: 'green',
-      glow: 'neon-glow-green'
+      title: 'Backend',
+      subtitle: 'APIs, data modeling, and runtime logic',
+      items: ['Node.js', 'Express.js', 'REST APIs', 'Prisma', 'PostgreSQL', 'SQLite', 'MySQL', 'Redis', 'C++']
     },
     {
-      id: 'dsa-problems',
-      badge: '500+ SOLVED',
-      title: 'Competitive Programming Mastery',
-      highlight: 'CodeChef Max Rating: 1477',
-      description: 'Solved over 500+ complex algorithmic and data structure problems across LeetCode and CodeChef.',
-      icon: 'fas fa-code',
-      accentColor: 'purple',
-      glow: 'neon-glow-purple'
+      title: 'Tools & Deployment',
+      subtitle: 'Shipping, containers, and production ops',
+      items: ['Docker', 'Git', 'GitHub', 'Vercel', 'Render', 'yt-dlp & ffmpeg', 'VS Code']
+    },
+    {
+      title: 'AI-Assisted Workflow',
+      subtitle: 'I use AI to build faster, then read, test, and fix the output myself',
+      highlight: true,
+      items: [
+        'Scaffold boilerplate & API routes quickly, then audit edge cases and security manually',
+        'Debug container, CORS, and extraction failures by verifying logs line by line',
+        'Write cleaner error handling, input validation, and tests before shipping to production'
+      ]
     }
   ],
 
-  certifications: [
-    {
-      id: 'az-900',
-      code: 'AZ-900',
-      title: 'Microsoft Certified: Azure Fundamentals',
-      issuer: 'Microsoft',
-      badge: 'OFFICIAL CERTIFIED',
-      description: 'Demonstrated foundational knowledge of cloud services, security, privacy, compliance, and Azure architecture & pricing.',
-      icon: 'fab fa-microsoft',
-      link: 'https://learn.microsoft.com/certifications/'
-    }
+  highlights: [
+    { label: 'TCS CodeVita S13', value: 'AIR 2034 (Round 2)' },
+    { label: 'CodeChef Starters 220', value: 'Global Rank 237 · Max 1477' },
+    { label: 'DSA Practice', value: '500+ Problems (C++ / LeetCode & CodeChef)' },
+    { label: 'Microsoft Certified', value: 'Azure Fundamentals (AZ-900)' }
   ],
 
-  skills: [
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
-    { name: 'C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
-    { name: 'SQL / PL-SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', glow: 'neon-glow-cyan', category: 'Language' },
-    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', glow: 'neon-glow-green', category: 'Backend & APIs' },
-    { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', customClass: 'filter dark:invert', category: 'Backend & APIs' },
-    { name: 'REST APIs', iconClass: 'fas fa-network-wired text-cyan-400', glow: 'neon-glow-cyan', category: 'Backend & APIs' },
-    { name: 'React.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', glow: 'neon-glow-cyan', category: 'Frontend' },
-    { name: 'EJS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ejs/ejs-original.svg', customClass: 'text-red-500', category: 'Frontend' },
-    { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', category: 'Frontend' },
-    { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', glow: 'neon-glow-cyan', category: 'Frontend' },
-    { name: 'Redis', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg', glow: 'neon-glow-purple', category: 'Database & Cache' },
-    { name: 'SQLite', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg', category: 'Database & Cache' },
-    { name: 'Azure Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', glow: 'neon-glow-cyan', category: 'Core Concepts' },
-    { name: 'DSA & OOPs', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-plain.svg', glow: 'neon-glow-green', category: 'Core Concepts' },
-    { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', category: 'Dev Tools' },
-    { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', customClass: 'filter dark:invert', category: 'Dev Tools' },
-    { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', category: 'Dev Tools' },
-    { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', glow: 'neon-glow-cyan', category: 'Dev Tools' }
-  ],
-
-  skillCategories: [
-    {
-      label: 'Languages',
-      accent: 'cyan',
-      items: ['JavaScript', 'C++', 'SQL', 'PL/SQL']
-    },
-    {
-      label: 'Backend & APIs',
-      accent: 'green',
-      items: ['Node.js', 'Express.js', 'REST APIs', 'API Integration']
-    },
-    {
-      label: 'Databases & Caching',
-      accent: 'purple',
-      items: ['SQLite', 'SQL', 'Redis']
-    },
-    {
-      label: 'Frontend',
-      accent: 'cyan',
-      items: ['React.js', 'EJS', 'HTML5', 'CSS3']
-    },
-    {
-      label: 'Core Concepts',
-      accent: 'green',
-      items: ['Data Structures & Algorithms', 'OOPs', 'Cloud Fundamentals (Azure)']
-    },
-    {
-      label: 'Developer Tools',
-      accent: 'cyan',
-      items: ['Git', 'GitHub', 'VS Code', 'Docker']
-    },
-    {
-      label: 'Soft Skills',
-      accent: 'purple',
-      items: ['Problem Solving', 'Adaptability', 'Time Management']
-    }
-  ],
-
-  projects: [
-    {
-      id: 'travel-tour',
-      title: '// TRAVEL_TOUR_PLATFORM',
-      subtitle: 'Full-Stack Tourism & Discovery System',
-      category: 'Node.js / Express.js / EJS / SQLite',
-      image: '/IMG/p1 3 211212.jpg',
-      description: 'Architected a full-stack web application showcasing tourism destinations, discovery features, searchable travel blogs, and media streaming capabilities with dynamic SQLite backend data management.',
-      highlights: [
-        'Structured dynamic, database-driven pages using SQLite & Express.js for efficient backend content management.',
-        'Designed a responsive UI using EJS templating engine, optimizing user navigation and platform interactivity.',
-        'Implemented discovery search and tourism destination catalog features.'
-      ],
-      tech: ['Node.js', 'Express.js', 'EJS Views', 'SQLite', 'HTML5', 'CSS3'],
-      github: 'https://github.com/arunkahar09',
-      live: '#'
-    },
-    {
-      id: 'cow-owner-id',
-      title: '// COW_OWNER_ID_SYSTEM',
-      subtitle: 'Cattle & Owner Identification Management',
-      category: 'Frontend & SQL Integration / SQLite',
-      image: '/IMG/pexels-divinetechygirl-1181343.jpg',
-      description: 'Designed and built a dynamic, responsive record management interface for cattle and owner identification with optimized schema design and fast record retrieval.',
-      highlights: [
-        'Designed dynamic, responsive user interface using Bootstrap, HTML5, and CSS3 for seamless data entry.',
-        'Schema design and SQL integration (SQLite) to organize records and enable fast retrieval of owner identification data.',
-        'Collaborated with backend workflows to connect frontend components with API endpoints for smooth data flow.'
-      ],
-      tech: ['SQLite', 'Bootstrap', 'HTML5', 'CSS3', 'SQL Queries', 'API Integration'],
-      github: 'https://github.com/arunkahar09',
-      live: '#'
-    },
-    {
-      id: 'sarthi-healthcare',
-      title: '// SAARTHI_HEALTHCARE_MATRIX',
-      subtitle: 'Real-Time Healthcare Interaction Bridge',
-      category: 'Full-Stack Decision Matrix',
-      image: '/IMG/1.png',
-      description: 'Smart assistance environment connecting nearby hospitals and patients for medicine reminders, doctor appointment tokens, and emergency SOS ambulance response matrix.',
-      highlights: [
-        'Hospital locator with specialized emergency filter pipeline.',
-        'Medicine reminder & doctor appointment scheduling architecture.',
-        'One-tap emergency call & live SOS location dispatch.'
-      ],
-      tech: ['Node.js', 'Express', 'MySQL', 'EJS Templates', 'Predictive Logic'],
-      github: 'https://github.com/arunkahar09',
-      live: '#'
-    }
-  ]
+  projects: []
 };
+
+// Dynamic SEO Routes
+app.get('/robots.txt', (req, res) => {
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`);
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${baseUrl}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`
+  );
+});
 
 // Main EJS Route
 app.get('/', (req, res) => {
   const projectStore = loadProjectsStore(portfolioData.projects);
+  const canonicalUrl = `${req.protocol}://${req.get('host')}${req.originalUrl.split('?')[0]}`;
   res.render('index', {
-    title: `${portfolioData.profile.name.toUpperCase()} | FULL_STACK_CYBER_PORTFOLIO`,
+    title: `${portfolioData.profile.name} — Full-Stack Developer`,
+    canonicalUrl,
     profile: portfolioData.profile,
-    achievements: portfolioData.achievements,
-    certifications: portfolioData.certifications,
-    skills: portfolioData.skills,
-    skillCategories: portfolioData.skillCategories,
+    caseStudy: portfolioData.caseStudy,
+    experience: portfolioData.experience,
+    skillGroups: portfolioData.skillGroups,
+    highlights: portfolioData.highlights,
     projects: projectStore.allProjects,
     featuredProjects: projectStore.featuredProjects,
     liveProjects: projectStore.liveProjects,
@@ -334,8 +299,8 @@ app.post('/api/contact', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Please provide a valid email address.' });
     }
 
-    const name = rawName;
-    const email = rawEmail;
+    const name = rawName.replace(/[\r\n]+/g, ' ');
+    const email = rawEmail.replace(/[\r\n]+/g, '');
     const message = rawMessage;
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
@@ -344,88 +309,81 @@ app.post('/api/contact', async (req, res) => {
     const submissionTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     // 1. Save to Database if connected
+    let savedToDb = false;
     if (db && typeof db.query === 'function') {
       try {
         const sqlQuery = "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)";
         const [result] = await db.query(sqlQuery, [name, email, message]);
+        savedToDb = true;
         console.log(`[DB] Contact message saved with ID: ${result.insertId}`);
       } catch (dbErr) {
-        console.warn(`[DB WARNING] (${dbErr.message}), saving transmission in server log.`);
+        console.warn(`[DB WARNING] (${dbErr.message}), continuing with email dispatch.`);
       }
     }
 
-    console.log(`\n================== [NEW CONTACT INQUIRY] ==================`);
-    console.log(`👤 Name:    ${name}`);
-    console.log(`📧 Email:   ${email}`);
-    console.log(`🕒 Time:    ${submissionTime}`);
-    console.log(`💬 Message: ${message}`);
-    console.log(`===========================================================\n`);
-
-    // 2. Send Direct Email Notification to Arun Kahar (arunkahar09@gmail.com)
+    // 2. Send Direct Email Notification to Arun Kahar
     const transporter = getEmailTransporter();
-    const receiverMail = process.env.RECEIVER_EMAIL || process.env.EMAIL_USER || 'arunkahar09@gmail.com';
+    const receiverMail = (process.env.RECEIVER_EMAIL || process.env.EMAIL_USER || 'arunkahar09@gmail.com').trim();
 
-    if (transporter) {
-      const mailOptions = {
-        from: `"Arun Portfolio Alerts" <${process.env.EMAIL_USER}>`,
-        to: receiverMail,
-        replyTo: email,
-        subject: `⚡ New Portfolio Contact from: ${name}`,
-        text: `New contact submission on your portfolio website:\n\nSender Name: ${name}\nSender Email: ${email}\nDate & Time: ${submissionTime}\n\nMessage / Inquired About:\n${message}\n\n(Click reply to answer directly to ${email})`,
-        html: `
-          <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #030712; color: #f3f4f6; padding: 25px; border-radius: 10px; border: 1px solid #06b6d4; max-width: 600px; margin: auto;">
-            
-            <div style="border-bottom: 2px solid #06b6d4; padding-bottom: 12px; margin-bottom: 20px;">
-              <h2 style="color: #06b6d4; margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px;">
-                ⚡ New Contact Inquiry Received
-              </h2>
-              <p style="color: #9ca3af; font-size: 13px; margin-top: 5px; margin-bottom: 0;">
-                Someone just submitted the contact form on your portfolio website.
-              </p>
-            </div>
+    if (!transporter) {
+      console.warn('[EMAIL NOTICE] EMAIL_PASS is empty in .env. Add a Gmail App Password in .env / Vercel Env Vars to deliver contact emails.');
+      return res.status(503).json({
+        success: false,
+        savedToDb,
+        error: `Email delivery is not configured yet. Please email directly at ${portfolioData.profile.email}.`
+      });
+    }
 
-            <!-- SENDER DETAILS CARD -->
-            <div style="background-color: #0b0f19; padding: 16px; border-radius: 8px; border-left: 4px solid #22c55e; margin-bottom: 18px;">
-              <p style="margin: 6px 0; font-size: 14px;"><strong>👤 Sender Name:</strong> <span style="color: #ffffff; font-weight: bold;">${safeName}</span></p>
-              <p style="margin: 6px 0; font-size: 14px;"><strong>📧 Email Address:</strong> <a href="mailto:${safeEmail}" style="color: #06b6d4; text-decoration: none; font-weight: bold;">${safeEmail}</a></p>
-              <p style="margin: 6px 0; font-size: 13px; color: #9ca3af;"><strong>🕒 Timestamp:</strong> ${submissionTime}</p>
-            </div>
+    const mailOptions = {
+      from: `"${portfolioData.profile.name} Portfolio" <${process.env.EMAIL_USER}>`,
+      to: receiverMail,
+      replyTo: email,
+      subject: `Portfolio Contact from ${name}`,
+      text: `New contact message from your portfolio:\n\nName: ${name}\nEmail: ${email}\nTime: ${submissionTime}\n\nMessage:\n${message}\n\n(Reply directly to answer ${email})`,
+      html: `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f8fafc; color: #0f172a; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; max-width: 600px; margin: auto;">
+          <h2 style="color: #0284c7; margin: 0 0 8px 0; font-size: 20px;">
+            New Portfolio Contact Message
+          </h2>
+          <p style="color: #475569; font-size: 13px; margin: 0 0 20px 0;">
+            Someone submitted the contact form on your portfolio website.
+          </p>
 
-            <!-- MESSAGE PAYLOAD -->
-            <div style="background-color: #0b0f19; padding: 18px; border-radius: 8px; border-left: 4px solid #06b6d4; margin-bottom: 22px;">
-              <h4 style="margin: 0 0 10px 0; color: #06b6d4; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">
-                💬 Message / Reason for Contact:
-              </h4>
-              <p style="white-space: pre-wrap; color: #e5e7eb; font-size: 14px; line-height: 1.6; margin: 0;">${safeMessage}</p>
-            </div>
-
-            <!-- ACTION BUTTON -->
-            <div style="text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px solid #164e63;">
-              <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Re: Your inquiry on Arun Kahar's Portfolio")}" style="background: linear-gradient(135deg, #06b6d4, #22c55e); color: #030712; padding: 12px 28px; text-decoration: none; font-weight: 900; border-radius: 6px; display: inline-block; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">
-                Reply Directly to ${safeName}
-              </a>
-            </div>
-
-            <p style="text-align: center; color: #6b7280; font-size: 11px; margin-top: 20px;">
-              // ARUN KAHAR PORTFOLIO TRANSMISSION SYSTEM &bull; NODE.JS + EXPRESS
-            </p>
+          <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 16px;">
+            <p style="margin: 4px 0; font-size: 14px;"><strong>Name:</strong> ${safeName}</p>
+            <p style="margin: 4px 0; font-size: 14px;"><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #0284c7; text-decoration: none;">${safeEmail}</a></p>
+            <p style="margin: 4px 0; font-size: 12px; color: #64748b;"><strong>Received:</strong> ${submissionTime}</p>
           </div>
-        `
-      };
 
-      try {
-        await transporter.sendMail(mailOptions);
-        console.log(`[EMAIL DISPATCH] ✅ Email notification successfully delivered to ${receiverMail}`);
-      } catch (mailErr) {
-        console.error(`[EMAIL DISPATCH ERROR] ❌ Could not send email:`, mailErr.message);
-      }
-    } else {
-      console.log(`[EMAIL NOTICE] ⚠️ EMAIL_PASS is empty in .env. Add Gmail App Password in .env to receive emails in your inbox.`);
+          <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
+            <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 8px;">Message</div>
+            <p style="white-space: pre-wrap; color: #1e293b; font-size: 14px; line-height: 1.6; margin: 0;">${safeMessage}</p>
+          </div>
+
+          <div style="text-align: center;">
+            <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: Portfolio inquiry from ${name}`)}" style="background-color: #0284c7; color: #ffffff; padding: 10px 22px; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-block; font-size: 13px;">
+              Reply to ${safeName}
+            </a>
+          </div>
+        </div>
+      `
+    };
+
+    try {
+      await transporter.sendMail(mailOptions);
+      console.log(`[EMAIL DISPATCH] Email delivered to ${receiverMail}`);
+    } catch (mailErr) {
+      console.error('[EMAIL DISPATCH ERROR] Could not send email:', mailErr.message);
+      return res.status(502).json({
+        success: false,
+        savedToDb,
+        error: `Could not deliver email right now. Please write directly to ${portfolioData.profile.email}.`
+      });
     }
 
     res.status(201).json({
       success: true,
-      message: `Transmission received! Thank you ${name}, Arun has received your inquiry and will reply to ${email} shortly.`
+      message: `Message sent! Thank you ${name}, your message has been delivered to ${portfolioData.profile.name}.`
     });
 
   } catch (error) {
@@ -452,13 +410,15 @@ app.get('/api/status', (req, res) => {
 // 404 Handler
 app.use((req, res) => {
   const projectStore = loadProjectsStore(portfolioData.projects);
+  const canonicalUrl = `${req.protocol}://${req.get('host')}/`;
   res.status(404).render('index', {
-    title: '404 - TERMINAL_NOT_FOUND',
+    title: `404 — ${portfolioData.profile.name}`,
+    canonicalUrl,
     profile: portfolioData.profile,
-    achievements: portfolioData.achievements,
-    certifications: portfolioData.certifications,
-    skills: portfolioData.skills,
-    skillCategories: portfolioData.skillCategories,
+    caseStudy: portfolioData.caseStudy,
+    experience: portfolioData.experience,
+    skillGroups: portfolioData.skillGroups,
+    highlights: portfolioData.highlights,
     projects: projectStore.allProjects,
     featuredProjects: projectStore.featuredProjects,
     liveProjects: projectStore.liveProjects,
