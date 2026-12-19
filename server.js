@@ -93,7 +93,7 @@ function getEmailTransporter() {
 const portfolioData = {
   profile: {
     name: 'Arun Kahar',
-    roleHeadline: 'Full-Stack Developer who ships live products with AI',
+    roleHeadline: 'Full-Stack Software Developer',
     targetRoles: 'Open to 2027 Full-Stack, AI Engineer & Software Developer roles',
     location: 'Bhopal, India',
     phone: '+91-8827259227',
@@ -102,7 +102,7 @@ const portfolioData = {
     linkedin: 'https://www.linkedin.com/in/arunkahar09-bhopal',
     avatar: '/IMG/ME.jpg',
     resumeLink: '/IMG/Resume (1) clg.pdf',
-    summary: 'I build full-stack web apps end to end—from React interfaces and Node.js/Express APIs to PostgreSQL schemas and Docker deployments on Vercel and Render.',
+    summary: 'I build and deploy web apps with React, Node.js, Express, PostgreSQL, and Docker. I use AI tools to speed up development, then read, test, and fix the code myself before putting it live.',
     heroProject: {
       name: 'VideoDropper',
       badge: 'Flagship Live Product',

@@ -9,14 +9,13 @@ html {
   color: #ffffff;
 }
 
-/* Subtle dot background for hero/header depth without visual clutter */
-.bg-subtle-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Subtle top radial light for modern SaaS depth without busy grid dots */
+.hero-spotlight {
+  background-image: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(14, 165, 233, 0.12), transparent);
 }
 
-.dark .bg-subtle-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+.dark .hero-spotlight {
+  background-image: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(56, 189, 248, 0.14), transparent);
 }
 
 /* Active Navigation Indicator */
