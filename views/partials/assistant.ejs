@@ -1,0 +1,81 @@
+  <!-- GUIDED QUICK ASSISTANT (ZERO-API, AIRTEL-THANKS STYLE) -->
+  <div id="portfolio-assistant" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- CHAT PANEL (CLOSED BY DEFAULT) -->
+    <section
+      id="assistant-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="assistant-title"
+      class="hidden w-[calc(100vw-2.5rem)] sm:w-96 max-h-[78vh] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden"
+    >
+      <!-- HEADER -->
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+            AK
+          </span>
+          <div class="min-w-0">
+            <h2 id="assistant-title" class="text-xs font-bold text-slate-900 dark:text-white truncate">
+              <%= assistantData.title %>
+            </h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              <%= assistantData.subtitle %>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            id="assistant-reset"
+            title="Reset conversation"
+            aria-label="Reset conversation"
+            class="w-7 h-7 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 inline-flex items-center justify-center text-xs cursor-pointer"
+          >
+            <i class="fas fa-rotate-right"></i>
+          </button>
+          <button
+            type="button"
+            id="assistant-close"
+            title="Close assistant"
+            aria-label="Close assistant"
+            class="w-7 h-7 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 inline-flex items-center justify-center text-xs cursor-pointer"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MESSAGES STREAM -->
+      <div id="assistant-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs bg-white dark:bg-slate-900"></div>
+
+      <!-- LIMITED CLICKABLE QUESTION MENU -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Choose a question
+          </span>
+          <button
+            type="button"
+            id="assistant-show-all"
+            class="hidden text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            All topics
+          </button>
+        </div>
+        <div id="assistant-options" class="flex flex-col gap-1.5 max-h-44 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- LAUNCHER BUTTON -->
+    <button
+      type="button"
+      id="assistant-toggle"
+      aria-expanded="false"
+      aria-controls="assistant-panel"
+      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow-lg shadow-sky-600/25 transition-all cursor-pointer"
+    >
+      <i class="fas fa-comments text-sm"></i>
+      <span>Ask about my work</span>
+    </button>
+  </div>

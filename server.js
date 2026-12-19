@@ -4,6 +4,7 @@ const cors = require('cors');
 const path = require('path');
 const nodemailer = require('nodemailer');
 const { loadProjectsStore } = require('./services/projectStore');
+const { buildAssistantData } = require('./services/assistantFlows');
 require('dotenv').config();
 
 // Attempt to load database configuration safely
@@ -221,7 +222,7 @@ const portfolioData = {
   ],
 
   highlights: [
-    { label: 'TCS CodeVita S13', value: 'AIR 2034 (Round 2)' },
+    { label: 'TCS CodeVita S13', value: 'AIR 2034 ' },
     { label: 'CodeChef Starters 220', value: 'Global Rank 237 · Max 1477' },
     { label: 'DSA Practice', value: '500+ Problems (C++ / LeetCode & CodeChef)' },
     { label: 'Microsoft Certified', value: 'Azure Fundamentals (AZ-900)' }
@@ -247,6 +248,14 @@ app.get('/sitemap.xml', (req, res) => {
 app.get('/', (req, res) => {
   const projectStore = loadProjectsStore(portfolioData.projects);
   const canonicalUrl = `${req.protocol}://${req.get('host')}${req.originalUrl.split('?')[0]}`;
+  const assistantData = buildAssistantData({
+    profile: portfolioData.profile,
+    caseStudy: portfolioData.caseStudy,
+    experience: portfolioData.experience,
+    skillGroups: portfolioData.skillGroups,
+    highlights: portfolioData.highlights,
+    projects: projectStore.allProjects
+  });
   res.render('index', {
     title: `${portfolioData.profile.name} — Full-Stack Developer`,
     canonicalUrl,
@@ -258,7 +267,8 @@ app.get('/', (req, res) => {
     projects: projectStore.allProjects,
     featuredProjects: projectStore.featuredProjects,
     liveProjects: projectStore.liveProjects,
-    projectMeta: projectStore.meta
+    projectMeta: projectStore.meta,
+    assistantData
   });
 });
 
@@ -411,6 +421,14 @@ app.get('/api/status', (req, res) => {
 app.use((req, res) => {
   const projectStore = loadProjectsStore(portfolioData.projects);
   const canonicalUrl = `${req.protocol}://${req.get('host')}/`;
+  const assistantData = buildAssistantData({
+    profile: portfolioData.profile,
+    caseStudy: portfolioData.caseStudy,
+    experience: portfolioData.experience,
+    skillGroups: portfolioData.skillGroups,
+    highlights: portfolioData.highlights,
+    projects: projectStore.allProjects
+  });
   res.status(404).render('index', {
     title: `404 — ${portfolioData.profile.name}`,
     canonicalUrl,
@@ -422,7 +440,8 @@ app.use((req, res) => {
     projects: projectStore.allProjects,
     featuredProjects: projectStore.featuredProjects,
     liveProjects: projectStore.liveProjects,
-    projectMeta: projectStore.meta
+    projectMeta: projectStore.meta,
+    assistantData
   });
 });
 

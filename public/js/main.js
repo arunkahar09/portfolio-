@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectsFilter();
   initContactForm();
   initScrollSpy();
+  initGuidedAssistant();
 });
 
 /* ==========================================================================
@@ -319,4 +320,169 @@ function initScrollSpy() {
       link.classList.toggle('active', isMatch);
     });
   });
+}
+
+/* ==========================================================================
+   7. GUIDED QUICK ASSISTANT (ZERO-API, LIMITED QUESTIONS)
+   ========================================================================== */
+function sanitizeAssistantLink(url) {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (trimmed.startsWith('#') || (trimmed.startsWith('/IMG/') && !trimmed.includes('..'))) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:') {
+      return parsed.href;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function initGuidedAssistant() {
+  const data = window.ASSISTANT_DATA;
+  const panel = document.getElementById('assistant-panel');
+  const toggleBtn = document.getElementById('assistant-toggle');
+  const closeBtn = document.getElementById('assistant-close');
+  const resetBtn = document.getElementById('assistant-reset');
+  const showAllBtn = document.getElementById('assistant-show-all');
+  const messagesEl = document.getElementById('assistant-messages');
+  const optionsEl = document.getElementById('assistant-options');
+
+  if (!data || !Array.isArray(data.questions) || !panel || !toggleBtn || !messagesEl || !optionsEl) {
+    return;
+  }
+
+  const questionMap = new Map(data.questions.map(q => [q.id, q]));
+
+  function scrollMessagesToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function appendUserBubble(text) {
+    const row = document.createElement('div');
+    row.className = 'flex justify-end';
+    const bubble = document.createElement('div');
+    bubble.className = 'max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2 bg-sky-600 text-white font-medium leading-relaxed';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+    scrollMessagesToBottom();
+  }
+
+  function appendBotBubble({ answer, bullets = [], links = [] }) {
+    const row = document.createElement('div');
+    row.className = 'flex justify-start';
+    const bubble = document.createElement('div');
+    bubble.className = 'max-w-[92%] rounded-2xl rounded-tl-sm px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 space-y-2 leading-relaxed';
+
+    const p = document.createElement('p');
+    p.textContent = answer;
+    bubble.appendChild(p);
+
+    if (Array.isArray(bullets) && bullets.length > 0) {
+      const ul = document.createElement('ul');
+      ul.className = 'space-y-1 text-[11px] text-slate-600 dark:text-slate-300 list-disc list-inside';
+      bullets.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      bubble.appendChild(ul);
+    }
+
+    if (Array.isArray(links) && links.length > 0) {
+      const linksRow = document.createElement('div');
+      linksRow.className = 'flex flex-wrap gap-1.5 pt-1';
+      links.forEach(lnk => {
+        const safeUrl = sanitizeAssistantLink(lnk.url);
+        if (!safeUrl) return;
+        const a = document.createElement('a');
+        a.href = safeUrl;
+        a.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-400 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors';
+        a.textContent = lnk.label;
+        if (lnk.external) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        } else if (safeUrl.startsWith('#')) {
+          a.addEventListener('click', () => setOpen(false));
+        }
+        linksRow.appendChild(a);
+      });
+      if (linksRow.childElementCount > 0) {
+        bubble.appendChild(linksRow);
+      }
+    }
+
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+    scrollMessagesToBottom();
+  }
+
+  function renderOptions(questionIds = null) {
+    optionsEl.innerHTML = '';
+    const list = Array.isArray(questionIds) && questionIds.length > 0
+      ? questionIds.map(id => questionMap.get(id)).filter(Boolean)
+      : data.questions;
+
+    if (showAllBtn) {
+      showAllBtn.classList.toggle('hidden', !questionIds);
+    }
+
+    list.forEach(q => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'w-full text-left px-3 py-2 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-sky-500 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer';
+      btn.textContent = q.label;
+      btn.addEventListener('click', () => handleQuestionClick(q));
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function handleQuestionClick(q) {
+    appendUserBubble(q.label);
+    appendBotBubble({
+      answer: q.answer,
+      bullets: q.bullets,
+      links: q.links
+    });
+    renderOptions(q.followUps);
+  }
+
+  function resetAssistant() {
+    messagesEl.innerHTML = '';
+    appendBotBubble({ answer: data.welcome });
+    renderOptions(null);
+  }
+
+  function setOpen(isOpen) {
+    panel.classList.toggle('hidden', !isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const willOpen = panel.classList.contains('hidden');
+    setOpen(willOpen);
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => setOpen(false));
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetAssistant);
+  }
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => renderOptions(null));
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+      setOpen(false);
+    }
+  });
+
+  resetAssistant();
 }

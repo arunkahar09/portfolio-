@@ -10,9 +10,10 @@
     </div>
   </footer>
 
-  <!-- SAFE CLIENT DATA FOR PROJECT DETAILS MODAL -->
+  <!-- SAFE CLIENT DATA FOR PROJECT DETAILS MODAL & GUIDED ASSISTANT -->
   <script>
     window.PROJECTS_DATA = <%- JSON.stringify(projects || []).replace(/</g, '\\u003c') %>;
+    window.ASSISTANT_DATA = <%- JSON.stringify(typeof assistantData !== 'undefined' ? assistantData : { questions: [] }).replace(/</g, '\\u003c') %>;
   </script>
   <script src="/js/main.js"></script>
 </body>
